@@ -1,7 +1,7 @@
 // SHOP SETUP: replace these values before publishing.
 window.SHOP_CONFIG = {
   shopName: "SURAJ OPTICALS",
-  whatsappNumber: "91XXXXXXXXXX", // country code + number, digits only
+  whatsappNumber: "9517340961", // country code + number, digits only
   currency: "INR",
   // Set a real selling price for each frame in products.js (price: number).
   // Lens add-on prices below are examples set to 0; replace with your shop rates.
