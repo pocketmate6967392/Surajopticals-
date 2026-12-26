@@ -1,17 +1,171 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111a16"><title>Suraj Opticals | Premium Eyewear</title>
-<link rel="stylesheet" href="style.css"></head><body>
-<div class="announcement">PERSONAL STYLE. CLEARER VISION. &nbsp; · &nbsp; WELCOME TO SURAJ OPTICALS</div>
-<header class="header"><a class="logo" href="#">SURAJ<span>.</span>OPTICALS<small>SUNGLASSES & EYEWEAR</small></a><nav><a href="#shop">Shop frames</a><a href="#how">How to order</a><a href="#contact">Contact</a></nav><button class="cart-open" id="openCart">Bag <b id="cartCount">0</b></button></header>
-<main>
-<section class="hero"><div class="hero-copy"><div class="eyebrow">THE OPTICAL COLLECTION</div><h1>See the world<br><em>in your style.</em></h1><p>Discover stylish sunglasses and eyewear at Suraj Opticals. Browse the collection, explore every frame and find a look that feels like you.</p><a class="gold-btn" href="#shop">Explore frames <span>↘</span></a><div class="hero-foot">SUNGLASSES & EYEWEAR &nbsp; / &nbsp; PERSONAL SERVICE</div></div>
-<div class="hero-image"><img src="images/frame-01.jpg" alt="Eyewear collection at Suraj Opticals"></div></section>
-<section class="shop" id="shop"><div class="section-title"><div><div class="eyebrow">THE SURAJ COLLECTION</div><h2>Find your signature style.</h2></div><p>Explore the actual product photos shared for this demo. Swipe or use the arrows to browse the collection.</p></div>
-<div class="shop-layout"><div class="viewer-column"><div class="viewer" id="viewer"><div class="viewer-top"><span id="productCount">01 / 06</span><span>TOUCH · SWIPE · EXPLORE</span></div><img id="productImage" src="images/frame-01.jpg" alt="Optical frame product"><div class="viewer-bottom"><button class="round-btn" id="prevProduct" aria-label="Previous product">←</button><div class="dots" id="dots"></div><button class="round-btn" id="nextProduct" aria-label="Next product">→</button></div><div class="drag-tip">SWIPE TO EXPLORE THE COLLECTION</div></div><div class="thumbs" id="thumbs"></div></div>
-<div class="product-panel"><div class="eyebrow" id="productCategory">SURAJ OPTICALS COLLECTION</div><h3 id="productName">EL DORADO — Smoke Brown</h3><p id="productDescription">Bold square silhouette with a translucent smoke-brown finish.</p><div class="price-line"><span>Frame price</span><strong id="framePrice">Price to be confirmed</strong></div><label class="field-label" for="lensSelect">Choose your lens / cut</label><select id="lensSelect"></select><div class="price-line lens-price"><span>Lens price</span><strong id="lensPrice">₹0</strong></div><div class="total"><span>Estimated total</span><strong id="productTotal">Price to be confirmed</strong></div><button class="add-btn" id="addToCart">ADD TO CART <span>＋</span></button><p class="micro">Prescription lenses require your valid prescription / power details. Final price and availability are confirmed by the shop.</p></div></div></section>
-<section class="how" id="how"><div class="eyebrow">SIMPLE & PERSONAL</div><h2>Your style. Your choice. Your eyewear.</h2><div class="steps"><article><b>01</b><h3>Choose a frame</h3><p>Explore the eyewear collection and choose your favourite frame.</p></article><article><b>02</b><h3>Select your lens</h3><p>Ask the shop about available lens options and customisation.</p></article><article><b>03</b><h3>Send your order</h3><p>Add your contact and delivery details. Review your cart and send the order to the shop on WhatsApp.</p></article></div></section>
-<section class="contact" id="contact"><div><div class="eyebrow">NEED A LITTLE HELP?</div><h2>Let's find your<br>perfect look.</h2></div><p>Visit or contact Suraj Opticals for product availability, lens options and pricing.</p></section>
-</main><footer><div class="logo">SURAJ<span>.</span>OPTICALS<small>SUNGLASSES & EYEWEAR</small></div><span>© 2026 SURAJ OPTICALS · ALL RIGHTS RESERVED</span></footer>
-<div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h2>Your bag <span id="drawerCount">(0)</span></h2><button id="closeCart" class="x-btn">×</button></div><div class="cart-items" id="cartItems"><div class="empty">Your bag is waiting for a frame.</div></div><div class="checkout"><div class="total"><span>Cart total</span><strong id="cartTotal">Price to be confirmed</strong></div><div class="form-title">Delivery / customer details</div><label class="field-label" for="customerName">Full name</label><input id="customerName" placeholder="Your name" autocomplete="name"><label class="field-label" for="customerPhone">Contact number</label><input id="customerPhone" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel"><label class="field-label" for="customerAddress">Full address</label><textarea id="customerAddress" rows="3" placeholder="House no., street, area, city, PIN code" autocomplete="street-address"></textarea><label class="field-label" for="customerNote">Additional note (optional)</label><textarea id="customerNote" rows="2" placeholder="Prescription/power details or delivery note"></textarea><button class="whatsapp-btn" id="placeOrder">ORDER ON WHATSAPP ↗</button><p class="micro">Your WhatsApp app will open with the order summary. On supported phones, you can share the selected product photos with the message. Review and press Send in WhatsApp to submit the order.</p></div></aside>
-<script src="config.js"></script><script src="products.js"></script><script src="app.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suraj Opticals | Premium Eyewear</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#101813;color:#fff;overflow-x:hidden}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#101813;position:sticky;top:0;z-index:99;border-bottom:1px solid #ffffff20}
+.logo{font-size:21px;font-weight:700;letter-spacing:2px}
+.logo span{color:#c8a66a}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+.hero{min-height:580px;padding:70px 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:radial-gradient(circle at 75% 45%,#354b3c,#101813 60%);gap:30px}
+.tag{color:#c8a66a;letter-spacing:4px;font-size:11px}
+h1{font:clamp(42px,6vw,75px) 'Playfair Display',serif;line-height:1.12;margin:20px 0}
+.hero p{color:#c3c9c2;line-height:1.8;max-width:450px;font-size:14px}
+.btn{display:inline-block;margin-top:28px;background:#c8a66a;color:#101813;padding:15px 28px;text-decoration:none;font-weight:600;font-size:13px;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px #c8a66a40}
+.hero-visual{perspective:1000px;text-align:center}
+.hero-visual img{width:100%;max-width:500px;max-height:390px;object-fit:contain;filter:drop-shadow(0 30px 30px #0009);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-18px) rotateY(8deg)}}
+.section{padding:75px 7%}
+.heading{text-align:center;margin-bottom:40px}
+.heading small{color:#c8a66a;letter-spacing:4px}
+.heading h2{font:40px 'Playfair Display',serif;margin-top:12px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:#1a251e;border:1px solid #ffffff12;padding:14px;transition:.35s;transform-style:preserve-3d}
+.card:hover{transform:translateY(-9px) rotateX(2deg);border-color:#c8a66a80;box-shadow:0 20px 35px #0005}
+.card img{width:100%;height:260px;object-fit:contain;background:#e9e9e4}
+.card h3{margin:17px 5px 5px;font-size:17px}
+.card p{margin:0 5px 15px;color:#aeb7af;font-size:12px}
+.buy{display:block;text-align:center;padding:13px;background:#c8a66a;color:#101813;text-decoration:none;font-size:13px;font-weight:700}
+.buy:hover{background:#e0c38c}
+.about{background:#1a251e;text-align:center;padding:65px 10%}
+.about h2{font:38px 'Playfair Display',serif;margin-bottom:18px}
+.about p{max-width:650px;margin:auto;color:#c3c9c2;line-height:1.9;font-size:14px}
+footer{text-align:center;padding:35px;background:#090e0b;color:#aaa;font-size:12px}
+footer strong{color:#c8a66a}
+@media(max-width:700px){
+header{padding:0 5%;height:65px}
+.logo{font-size:16px}
+nav{gap:12px}
+nav a{font-size:11px}
+.hero{grid-template-columns:1fr;text-align:center;padding:55px 7%}
+.hero p{margin:auto}
+.hero-visual img{max-height:270px}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.card{padding:8px}
+.card img{height:165px}
+.heading h2{font-size:30px}
+.section{padding:55px 4%}
+}
+@media(max-width:390px){
+.products{grid-template-columns:1fr}
+.card img{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SURAJ <span>OPTICALS</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#collection">Collection</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<div class="tag">PREMIUM EYEWEAR COLLECTION</div>
+<h1>See Better.<br>Look Better.</h1>
+<p>Discover stylish eyewear designed for your personality. Explore the latest collection at Suraj Opticals.</p>
+<a href="#collection" class="btn">EXPLORE COLLECTION ↗</a>
+</div>
+<div class="hero-visual">
+<img src="frame-01.webp" alt="Suraj Opticals eyewear">
+</div>
+</section>
+
+<section class="section" id="collection">
+<div class="heading">
+<small>OUR COLLECTION</small>
+<h2>Find Your Perfect Style</h2>
+</div>
+
+<div class="products">
+
+<div class="card">
+<img src="frame-01.webp" alt="Eyewear style 1">
+<h3>Classic Style</h3>
+<p>Everyday favourite</p>
+<a class="buy" href="#" onclick="buyNow('Classic Style');return false">BUY NOW ↗</a>
+</div>
+
+<div class="card">
+<img src="frame-02.webp" alt="Eyewear style 2">
+<h3>Modern Style</h3>
+<p>Made to stand out</p>
+<a class="buy" href="#" onclick="buyNow('Modern Style');return false">BUY NOW ↗</a>
+</div>
+
+<div class="card">
+<img src="frame-03.webp" alt="Eyewear style 3">
+<h3>Premium Style</h3>
+<p>Comfort meets style</p>
+<a class="buy" href="#" onclick="buyNow('Premium Style');return false">BUY NOW ↗</a>
+</div>
+
+<div class="card">
+<img src="frame-04.webp" alt="Eyewear style 4">
+<h3>Trending Style</h3>
+<p>For your daily look</p>
+<a class="buy" href="#" onclick="buyNow('Trending Style');return false">BUY NOW ↗</a>
+</div>
+
+<div class="card">
+<img src="frame-05.webp" alt="Eyewear style 5">
+<h3>Elegant Style</h3>
+<p>Simple and classy</p>
+<a class="buy" href="#" onclick="buyNow('Elegant Style');return false">BUY NOW ↗</a>
+</div>
+
+<div class="card">
+<img src="frame-06.webp" alt="Eyewear style 6">
+<h3>Signature Style</h3>
+<p>Your style, your choice</p>
+<a class="buy" href="#" onclick="buyNow('Signature Style');return false">BUY NOW ↗</a>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>About Suraj Opticals</h2>
+<p>Eyewear is more than an accessory. It is a reflection of your personality. Explore our collection and discover a style made for you.</p>
+</section>
+
+<footer>
+<strong>SURAJ OPTICALS</strong>
+<p>Style Your Vision · Thank You For Visiting</p>
+</footer>
+
+<script>
+const SHOP_WHATSAPP = "9517340961";
+
+function buyNow(product){
+ if(SHOP_WHATSAPP === "9517340961"){
+   alert("Please add the shop WhatsApp number in the HTML code.");
+   return;
+ }
+
+ const message = "Hello Suraj Opticals! I am interested in " + product;
+ window.open(
+   "https://wa.me/" + SHOP_WHATSAPP + "?text=" + encodeURIComponent(message),
+   "_blank"
+ );
+}
+</script>
+
+</body>
+</html>
